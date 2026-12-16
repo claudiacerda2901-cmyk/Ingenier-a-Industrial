@@ -1,0 +1,124 @@
+:root {
+  --bg-lightpink: #ffe4e1;
+  --color-comun: #9A9CEA;
+  --color-especialidad: #A2B9EE;
+  --grid-gap: 8px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 20px;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #eef4ff;
+  color: #333;
+}
+h1 { text-align: center; margin-bottom: 16px; }
+
+#malla-container {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: auto repeat(6, minmax(50px, auto));
+  gap: var(--grid-gap);
+}
+.semester-label {
+  grid-row-start: 1;
+  text-align: center;
+  font-weight: bold;
+  padding: 8px 0;
+  border-bottom: 2px solid #ccc;
+}
+
+.course {
+  padding: 6px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  text-align: center;
+  transition: transform 0.15s, opacity 0.3s;
+  cursor: pointer;
+}
+.course:hover { transform: scale(1.05); }
+
+/* Estado LOCKED (prereq faltante) */
+.course.locked {
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Colores de cursos desbloqueados */
+.course.common {
+  background-color: var(--color-comun);
+  color: #fff;
+}
+.course.specialty {
+  background-color: var(--color-especialidad);
+  color: #fff;
+}
+
+/* Completados */
+.course.completed {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+/* Botón “Limpiar filtros” en rosado más oscuro */
+#clear-btn {
+  background-color: #ffcccc;   /* un poco más oscuro que #ffe4e1 */
+  color: #333;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+#clear-btn:hover {
+  background-color: #ffb3b3;
+}
+.course {
+  position: relative;  /* para poder usar bottom/right */
+}
+
+.course-name {
+  /* hereda el estilo que ya tenías para el título */
+}
+
+.course-credits {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 0.7rem;
+  opacity: 0.7;
+  color: #fff;        /* para que contraste sobre el fondo de cada curso */
+}
+/* contenedor de la barra de progreso */
+#progress-container {
+  position: relative;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  height: 24px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+
+/* barra llena */
+#progress-bar {
+  background: #9A9CEA; /* morado claro */
+  height: 100%;
+  width: 0%;          /* se irá actualizando desde JS */
+  transition: width 0.4s ease;
+}
+
+/* texto encima */
+#progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #333;
+  pointer-events: none;
+}
